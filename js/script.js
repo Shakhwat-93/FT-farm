@@ -28,6 +28,182 @@ function toggleMenu() {
 // Expose toggleMenu globally for inline onclick attributes
 window.toggleMenu = toggleMenu;
 
+// ==========================================
+// 🚀 THREE.JS 3D  VIEWER & ANIMATION LOGIC
+// ==========================================
+document.addEventListener('DOMContentLoaded', () => {
+    initThreeJS();
+    initGSAP();
+});
+
+function initThreeJS() {
+    const canvas = document.getElementById('hero-canvas');
+    if (!canvas) return;
+
+    // SCENE SETUP
+    const scene = new THREE.Scene();
+    // No background color = transparent
+
+    // CAMERA
+    const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
+    camera.position.z = 6;
+    camera.position.y = 0.5;
+
+    // RENDERER
+    const renderer = new THREE.WebGLRenderer({
+        canvas: canvas,
+        alpha: true,
+        antialias: true
+    });
+    renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+    renderer.setPixelRatio(window.devicePixelRatio);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.2;
+
+    // LIGHTING (Studio Setup)
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+    scene.add(ambientLight);
+
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.5);
+    dirLight.position.set(5, 5, 5);
+    scene.add(dirLight);
+
+    const blueLight = new THREE.PointLight(0x2563EB, 2, 10);
+    blueLight.position.set(-2, 1, 2);
+    scene.add(blueLight);
+
+    // MOCKUP OBJECT: Futuristic Glass Prism (Placeholder for Projector GLB)
+    const geometry = new THREE.IcosahedronGeometry(1.4, 0);
+    const material = new THREE.MeshPhysicalMaterial({
+        color: 0xffffff,
+        metalness: 0.1,
+        roughness: 0.05,
+        transmission: 0.9, // Glass effect
+        thickness: 1.5,
+        clearcoat: 1,
+        clearcoatRoughness: 0.1,
+    });
+
+    const prism = new THREE.Mesh(geometry, material);
+    scene.add(prism);
+
+    // Inner Core (Neon)
+    const coreGeo = new THREE.OctahedronGeometry(0.8);
+    const coreMat = new THREE.MeshBasicMaterial({
+        color: 0x4F46E5,
+        wireframe: true
+    });
+    const core = new THREE.Mesh(coreGeo, coreMat);
+    prism.add(core);
+
+    // ANIMATION LOOP
+    const clock = new THREE.Clock();
+
+    function animate() {
+        requestAnimationFrame(animate);
+
+        const time = clock.getElapsedTime();
+
+        // Auto Rotate
+        prism.rotation.y += 0.005;
+        prism.rotation.x = Math.sin(time * 0.5) * 0.1;
+
+        // Float Effect
+        prism.position.y = Math.sin(time * 0.8) * 0.2;
+
+        // Pulse Core
+        const scale = 1 + Math.sin(time * 2) * 0.1;
+        core.scale.set(scale, scale, scale);
+
+        renderer.render(scene, camera);
+    }
+    animate();
+
+    // RESIZE HANDLER
+    window.addEventListener('resize', () => {
+        // Look up canvas parent dimensions to resize properly if needed
+        const width = canvas.clientWidth;
+        const height = canvas.clientHeight;
+
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+        renderer.setSize(width, height, false); // false = don't set style width/height
+    });
+
+    // MOUSE INTERACTION (Parallax)
+    let mouseX = 0;
+    let mouseY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+        mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+
+        // Subtle tilt based on mouse position
+        gsap.to(prism.rotation, {
+            x: mouseY * 0.2, // limit tilt
+            z: mouseX * 0.2,
+            duration: 1
+        });
+    });
+}
+
+function initGSAP() {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Hero Text Stagger
+    gsap.from(".hero-title", {
+        y: 100,
+        opacity: 0,
+        duration: 1,
+        ease: "power4.out",
+        delay: 0.2
+    });
+
+    gsap.from(".hero-subtitle", {
+        y: 50,
+        opacity: 0,
+        duration: 1,
+        ease: "power3.out",
+        delay: 0.4
+    });
+
+    gsap.from(".hero-cta", {
+        y: 30,
+        opacity: 0,
+        duration: 0.8,
+        ease: "back.out(1.7)",
+        delay: 0.6
+    });
+
+    // Scroll Animations for Sections
+    gsap.utils.toArray('section h2').forEach(heading => {
+        gsap.from(heading, {
+            scrollTrigger: {
+                trigger: heading,
+                start: "top 80%",
+                toggleActions: "play none none reverse"
+            },
+            y: 50,
+            opacity: 0,
+            duration: 1
+        });
+    });
+
+    // Product Cards Pop-in
+    gsap.utils.toArray('.product-card').forEach((card, i) => {
+        gsap.from(card, {
+            scrollTrigger: {
+                trigger: card,
+                start: "top 90%"
+            },
+            y: 50,
+            opacity: 0,
+            duration: 0.6,
+            delay: i * 0.1 // Stagger effect
+        });
+    });
+}
+
 // --- Data ---
 // Product Data - Projectors
 const products = [
