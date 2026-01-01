@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FT Product Farm - Premium Projectors</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563EB', // Tech Blue
+                        secondary: '#4F46E5', // Indigo
+                        'light-bg': '#F8FAFC', // Slate 50
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'spin-slow': 'spin 20s linear infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Keyframes */
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        @keyframes rotate3d {
+            from {
+                transform: perspective(1000px) rotateY(0deg);
+            }
+
+            to {
+                transform: perspective(1000px) rotateY(360deg);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Glassmorphism Classes (Advanced) */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            transition: all 0.35s ease;
+        }
+
+        /* Blur Glow Effect on Hover */
+        .nav-link-glow:hover {
+            color: #4F46E5;
+            text-shadow: 0 0 12px rgba(106, 17, 203, 0.5);
+        }
+
+        .icon-glow:hover {
+            color: #6A11CB;
+            filter: drop-shadow(0 0 8px rgba(106, 17, 203, 0.6));
+            transform: scale(1.1);
+        }
+
+        /* 3D Carousel Styles */
+        .carousel-container {
+            width: 300px;
+            height: 300px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate3d 25s linear infinite;
+        }
+
+        .carousel-item {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            left: 0;
+            top: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            backface-visibility: visible;
+        }
+
+        /* Positioning items in 3D space circle */
+        .item-1 {
+            transform: rotateY(0deg) translateZ(300px);
+        }
+
+        .item-2 {
+            transform: rotateY(90deg) translateZ(300px);
+        }
+
+        .item-3 {
+            transform: rotateY(180deg) translateZ(300px);
+        }
+
+        .item-4 {
+            transform: rotateY(270deg) translateZ(300px);
+        }
+
+        .product-shadow {
+            filter: drop-shadow(0 30px 40px rgba(37, 99, 235, 0.2));
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(8px);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+            max-width: 90%;
+            width: 500px;
+            box-shadow: 0 25px 50px -12px rgba(37, 99, 235, 0.25);
+            border: 1px solid rgba(37, 99, 235, 0.1);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        /* Search Dropdown Animation */
+        .search-dropdown {
+            animation: slideDown 0.35s ease forwards;
+        }
+
+        /* Premium Category Grid Styles */
+        .category-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 2px solid transparent;
+            border-radius: 18px;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)),
+                linear-gradient(135deg, #94877e 0%, #682545 100%);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            /* Springy Animation */
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card:hover {
+            transform: scale(1.07);
+            filter: brightness(1.05);
+            box-shadow: 0 15px 30px rgba(238, 9, 121, 0.2);
+            z-index: 10;
+        }
+
+        .category-btn {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+
+        .category-card:hover .category-btn {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .icon-neon-shadow {
+            filter: drop-shadow(0 0 8px rgba(255, 106, 0, 0.4));
+        }
+
+        /* Premium Product Card Styles */
+        .premium-card {
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+            /* Soft shadow */
+            transition: all 0.4s ease;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .premium-card:hover {
+            transform: translateY(-8px);
+            /* Smooth Lift */
+            box-shadow: 0 20px 40px -10px rgba(37, 99, 235, 0.15);
+        }
+
+        .card-badge-glow {
+            box-shadow: 0 0 12px rgba(106, 17, 203, 0.4);
+            /* Neon Purple Glow */
+        }
+
+        .slide-up-btn {
+            transform: translateY(100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .premium-card:hover .slide-up-btn {
+            transform: translateY(0);
+        }
+
+        /* Modern Glass Capsule Categories */
+        .glass-capsule {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+        }
+
+        .glass-capsule:hover {
+            background: #ffffff;
+            box-shadow: 0 15px 35px -5px rgba(37, 99, 235, 0.25);
+            transform: translateY(-3px) scale(1.02);
+            border-color: #ffffff;
+            color: #2563EB;
+            /* Primary Blue */
+        }
+
+        /* Premium Footer Styles */
+        .footer-gradient-border {
+            border-top: 4px solid;
+            border-image-source: linear-gradient(90deg, #6A11CB 0%, #2575FC 100%);
+            border-image-slice: 1;
+        }
+
+        .grayscale-hover {
+            filter: grayscale(100%);
+            opacity: 0.6;
+            transition: all 0.3s ease;
+        }
+
+        .grayscale-hover:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .glossy-app-btn {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .glossy-app-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Footer Accordion Styles */
+        details>summary {
+            list-style: none;
+        }
+
+        details>summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .accordion-chevron {
+            transition: transform 0.3s ease;
+        }
+
+        details[open] .accordion-chevron {
+            transform: rotate(180deg);
+        }
+
+        /* Force open details on desktop */
+        @media (min-width: 768px) {
+
+            details>ul,
+            details>div {
+                display: block !important;
+                height: auto !important;
+                opacity: 1 !important;
+                visibility: visible !important;
+            }
+
+            details>summary {
+                pointer-events: none;
+                /* Disable click on desktop */
+            }
+
+            .accordion-chevron {
+                display: none;
+                /* Hide chevron on desktop */
+            }
+        }
+
+        /* Smooth Slide Animation for mobile details */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        details[open]>ul,
+        details[open]>div {
+            animation: slideDown 0.3s ease-out forwards;
+        }
+
+        /* Heart Pop Animation */
+        @keyframes heartPop {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.4);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .heart-btn.active svg {
+            fill: #ef4444;
+            stroke: #ef4444;
+            animation: heartPop 0.3s ease-out forwards;
+        }
+
+        /* Star Fade In */
+        .star-rating {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Minimal Glass Cart Styles */
+        .glass-cart-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.1);
+            border-radius: 24px;
+        }
+
+        /* Glossy Checkout Button */
+        .glossy-btn {
+            background: linear-gradient(135deg, #6A11CB 0%, #2575FC 100%);
+            position: relative;
+            overflow: hidden;
+            border: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px -5px rgba(37, 117, 252, 0.4);
+        }
+
+        .glossy-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.5s;
+        }
+
+        .glossy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px -5px rgba(37, 117, 252, 0.5);
+        }
+
+        .glossy-btn:hover::after {
+            left: 100%;
+        }
+
+        /* Spring Quantity Animation */
+        .quantity-anim {
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .quantity-anim:active {
+            transform: scale(1.2);
+        }
+
+        /* Fluid Typography */
+        html {
+            font-size: 16px;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem) !important;
+            /* Hero Title */
+        }
+
+        h2 {
+            font-size: clamp(1.8rem, 4vw, 3rem) !important;
+            /* Section Headings */
+        }
+
+        h3 {
+            font-size: clamp(1.2rem, 3vw, 1.5rem) !important;
+            /* Card Titles */
+        }
+
+        p {
+            font-size: clamp(0.9rem, 2.5vw, 1.125rem);
+            /* Body Text */
+        }
+
+        /* Mobile-First Glass Styles (Higher Opacity on Mobile) */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            /* Readable on mobile */
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+        }
+
+        @media (min-width: 1024px) {
+            .glass-nav {
+                background: rgba(255, 255, 255, 0.7);
+                /* Frosted on Desktop */
+                backdrop-filter: blur(20px);
+            }
+        }
+
+        .premium-card {
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.9);
+            /* Mobile readability */
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @media (min-width: 1024px) {
+            .premium-card {
+                background: rgba(255, 255, 255, 0.8);
+            }
+        }
+
+        /* Sliding Coupon Reveal */
+        .coupon-slide {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .coupon-slide.active {
+            max-height: 60px;
+            /* Increased for mobile touch target */
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body class="bg-light-bg text-slate-800 font-sans">
+
+    <!-- Advanced Sticky Navbar -->
+    <div class="fixed top-4 left-0 right-0 z-50 px-4 sm:px-6 lg:px-8">
+        <header class="max-w-7xl mx-auto glass-nav rounded-[18px] px-6 py-3 flex items-center justify-between">
+
+            <!-- Left: Logo & Category -->
+            <div class="flex items-center space-x-6">
+                <!-- Mobile Menu -->
+                <button id="mobile-menu-btn" class="lg:hidden text-slate-600 hover:text-primary transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+
+                <a href="#" class="flex items-center space-x-2 group">
+                    <img src="assets/360PARTNERS LOGO.png" alt="FT Logo" class="w-9 h-9 object-contain">
+                    <span
+                        class="text-xl font-bold text-slate-900 tracking-tight group-hover:text-primary transition-colors hidden sm:block">FT
+                        <span class="text-primary">Farm</span></span>
+                </a>
+
+                <!-- Category Dropdown (Desktop) -->
+                <div class="hidden lg:block relative group">
+                    <button
+                        class="flex items-center space-x-1 text-sm font-semibold text-slate-600 hover:text-primary transition nav-link-glow">
+                        <span>Categories</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
+                            </path>
+                        </svg>
+                    </button>
+                    <!-- Dropdown Menu -->
+                    <div
+                        class="absolute top-full left-0 mt-2 w-48 bg-white rounded-xl shadow-xl border border-slate-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50">
+                        <ul class="py-2 text-sm text-slate-600">
+                            <li><a href="#" class="block px-4 py-2 hover:bg-slate-50 hover:text-primary">Home Cinema</a>
+                            </li>
+                            <li><a href="#" class="block px-4 py-2 hover:bg-slate-50 hover:text-primary">Portable
+                                    Mini</a>
+                            </li>
+                            <li><a href="#" class="block px-4 py-2 hover:bg-slate-50 hover:text-primary">Laser TV</a>
+                            </li>
+                            <li><a href="#" class="block px-4 py-2 hover:bg-slate-50 hover:text-primary">Accessories</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center: Smart Search Bar -->
+            <div class="flex-1 max-w-xl mx-6 hidden md:block relative">
+                <div class="relative group">
+                    <input type="text" id="search-input" placeholder="Search projectors..."
+                        class="w-full bg-slate-100/50 border border-transparent focus:border-primary/30 focus:bg-white focus:ring-4 focus:ring-primary/10 rounded-full py-2.5 pl-12 pr-4 text-sm transition-all outline-none text-slate-700 placeholder-slate-400">
+                    <svg class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 transform -translate-y-1/2 group-focus-within:text-primary transition-colors"
+                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+                <!-- Search Suggestions Dropdown -->
+                <div id="search-dropdown"
+                    class="absolute top-full left-0 right-0 mt-3 bg-white rounded-2xl shadow-2xl border border-slate-100 p-2 hidden search-dropdown z-50">
+                    <div class="text-xs font-bold text-slate-400 uppercase tracking-wider px-3 py-2">Suggestions</div>
+                    <div id="search-results">
+                        <!-- Results injected by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Icons (Wishlist, Cart, Avatar) -->
+            <div class="flex items-center space-x-2 sm:space-x-4">
+
+                <!-- Search Mobile Trigger -->
+                <button class="md:hidden p-2 text-slate-500 hover:text-primary icon-glow rounded-full">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </button>
+
+                <!-- Wishlist -->
+                <button
+                    class="hidden sm:block p-2 text-slate-500 hover:text-red-500 icon-glow rounded-full transition-all relative group">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z">
+                        </path>
+                    </svg>
+                    <span
+                        class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity">0</span>
+                </button>
+
+                <!-- Cart -->
+                <a href="#cart-summary"
+                    class="relative p-2 text-slate-500 hover:text-primary icon-glow rounded-full transition-all">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                    </svg>
+                    <span id="cart-count"
+                        class="absolute -top-1 -right-1 inline-flex items-center justify-center w-5 h-5 text-[10px] font-bold text-white bg-gradient-to-r from-primary to-indigo-600 rounded-full shadow-md border-2 border-white">0</span>
+                </a>
+
+                <!-- User Avatar -->
+                <button
+                    class="ml-2 p-0.5 rounded-full border-2 border-transparent hover:border-primary/50 transition-all icon-glow">
+                    <div
+                        class="w-8 h-8 rounded-full bg-gradient-to-br from-slate-200 to-slate-300 flex items-center justify-center overflow-hidden">
+                        <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                    </div>
+                </button>
+            </div>
+        </header>
+    </div>
+
+    <!-- Tech Hero Section -->
+    <section id="hero-section"
+        class="relative min-h-screen pt-20 flex items-center overflow-hidden bg-gradient-to-br from-slate-50 via-blue-50 to-slate-100">
+
+        <!-- Abstract Tech Background -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div
+                class="absolute -top-[20%] -right-[10%] w-[600px] h-[600px] bg-blue-400/20 rounded-full blur-[100px] animate-pulse">
+            </div>
+            <div class="absolute -bottom-[20%] -left-[10%] w-[600px] h-[600px] bg-indigo-400/20 rounded-full blur-[100px] animate-pulse"
+                style="animation-delay: 3s;"></div>
+            <!-- Grid Pattern -->
+            <div
+                class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%232563eb\' fill-opacity=\'0.05\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')]">
+            </div>
+        </div>
+
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10 flex flex-col-reverse lg:grid lg:grid-cols-2 gap-12 items-center">
+
+            <!-- Left Side: Content -->
+            <div class="text-left space-y-8 py-16 animate-fade-in">
+                <div
+                    class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-100 border border-blue-200">
+                    <span class="relative flex h-2 w-2">
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+                    </span>
+                    <span class="text-primary text-xs font-bold tracking-wider uppercase">Next Gen Visuals</span>
+                </div>
+
+                <h1 class="text-5xl lg:text-7xl font-extrabold leading-tight text-slate-900">
+                    Visuals Cultivated<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-indigo-600">For
+                        Perfection.</span>
+                </h1>
+
+                <p class="text-xl text-slate-500 font-normal max-w-lg leading-relaxed">
+                    Transform any space into a cinematic experience. From pocket-sized powerhouses to laser-sharp 4K
+                    home theaters.
+                </p>
+
+                <div
+                    class="flex flex-col sm:flex-row items-center justify-start space-y-4 sm:space-y-0 sm:space-x-5 pt-4">
+                    <a href="#product-grid"
+                        class="w-full sm:w-auto text-center bg-primary text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-500/30 transition-all transform hover:-translate-y-1">
+                        Explore Projectors
+                    </a>
+                    <a href="#about-section"
+                        class="w-full sm:w-auto text-center bg-white text-slate-700 border border-slate-200 px-8 py-4 rounded-xl font-bold text-lg hover:border-primary hover:text-primary transition-all">
+                        View Specs
+                    </a>
+                </div>
+
+                <div class="pt-8 border-t border-slate-200 flex space-x-8">
+                    <div>
+                        <p class="text-3xl font-bold text-slate-900">4K</p>
+                        <p class="text-xs text-slate-500 uppercase tracking-wide">Resolution</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl font-bold text-slate-900">300"</p>
+                        <p class="text-xs text-slate-500 uppercase tracking-wide">Max Screen</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl font-bold text-slate-900">HDR+</p>
+                        <p class="text-xs text-slate-500 uppercase tracking-wide">Color Gamut</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: 3D Product Carousel -->
+            <div class="h-[500px] flex items-center justify-center perspective-[1200px]">
+                <div class="carousel-container">
+                    <div class="carousel-item item-1">
+                        <img src="assets/projector_4k.png" class="w-72 product-shadow animate-float" alt="4K Projector">
+                        <div
+                            class="absolute -bottom-10 bg-white/80 backdrop-blur px-4 py-1 rounded-full text-xs font-bold text-primary shadow-sm">
+                            CinemaX</div>
+                    </div>
+                    <div class="carousel-item item-2">
+                        <img src="assets/projector_mini.png" class="w-64 product-shadow animate-float"
+                            style="animation-delay: 1s;" alt="Mini Projector">
+                    </div>
+                    <div class="carousel-item item-3">
+                        <img src="assets/projector_laser.png" class="w-80 product-shadow animate-float"
+                            style="animation-delay: 2s;" alt="Laser Projector">
+                    </div>
+                    <div class="carousel-item item-4">
+                        <img src="assets/projector_4k.png" class="w-72 product-shadow animate-float"
+                            style="animation-delay: 3s;" alt="Business Projector">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Premium Category Grid Section (Modern Capsules) -->
+    <section class="w-full px-4 sm:px-6 lg:px-8 py-12 relative z-20">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-wrap justify-center gap-4 sm:gap-6">
+                <!-- Capsule 1 -->
+                <a href="#product-grid"
+                    class="glass-capsule px-6 py-4 rounded-full flex items-center space-x-3 group cursor-pointer text-slate-600 shadow-sm">
+                    <span class="text-2xl filter drop-shadow-sm">🎬</span>
+                    <span
+                        class="font-bold text-sm uppercase tracking-wide group-hover:text-primary transition-colors">4K
+                        Cinema</span>
+                </a>
+                <!-- Capsule 2 -->
+                <a href="#product-grid"
+                    class="glass-capsule px-6 py-4 rounded-full flex items-center space-x-3 group cursor-pointer text-slate-600 shadow-sm">
+                    <span class="text-2xl filter drop-shadow-sm">🎒</span>
+                    <span
+                        class="font-bold text-sm uppercase tracking-wide group-hover:text-primary transition-colors">Portable</span>
+                </a>
+                <!-- Capsule 3 -->
+                <a href="#product-grid"
+                    class="glass-capsule px-6 py-4 rounded-full flex items-center space-x-3 group cursor-pointer text-slate-600 shadow-sm">
+                    <span class="text-2xl filter drop-shadow-sm">⚡</span>
+                    <span
+                        class="font-bold text-sm uppercase tracking-wide group-hover:text-primary transition-colors">Laser
+                        TV</span>
+                </a>
+                <!-- Capsule 4 -->
+                <a href="#product-grid"
+                    class="glass-capsule px-6 py-4 rounded-full flex items-center space-x-3 group cursor-pointer text-slate-600 shadow-sm">
+                    <span class="text-2xl filter drop-shadow-sm">💼</span>
+                    <span
+                        class="font-bold text-sm uppercase tracking-wide group-hover:text-primary transition-colors">Business</span>
+                </a>
+                <!-- Capsule 5 -->
+                <a href="#product-grid"
+                    class="glass-capsule px-6 py-4 rounded-full flex items-center space-x-3 group cursor-pointer text-slate-600 shadow-sm">
+                    <span class="text-2xl filter drop-shadow-sm">🎮</span>
+                    <span
+                        class="font-bold text-sm uppercase tracking-wide group-hover:text-primary transition-colors">Gaming</span>
+                </a>
+                <!-- Capsule 6 -->
+                <a href="#product-grid"
+                    class="glass-capsule px-6 py-4 rounded-full flex items-center space-x-3 group cursor-pointer text-slate-600 shadow-sm">
+                    <span class="text-2xl filter drop-shadow-sm">🖥️</span>
+                    <span
+                        class="font-bold text-sm uppercase tracking-wide group-hover:text-primary transition-colors">Screens</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Message -->
+    <div id="success-message"
+        class="fixed top-24 right-4 bg-primary text-white px-6 py-3 rounded-xl shadow-lg z-50 hidden flex items-center space-x-3 transform transition-all duration-300 translate-x-full opacity-0"
+        role="alert">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span class="font-medium">Added to cart successfully!</span>
+    </div>
+
+    <!-- Technology / About Section -->
+    <section id="about-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+        <!-- Premium Tech Box Container -->
+        <div
+            class="bg-white rounded-[2.5rem] border border-slate-200 shadow-2xl p-8 md:p-12 relative overflow-hidden group">
+
+            <!-- Subtle Background Decoration -->
+            <div
+                class="absolute top-0 right-0 w-64 h-64 bg-blue-50/50 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none">
+            </div>
+            <div
+                class="absolute bottom-0 left-0 w-64 h-64 bg-indigo-50/50 rounded-full blur-3xl -ml-16 -mb-16 pointer-events-none">
+            </div>
+
+            <div class="relative z-10 text-center mb-12">
+                <span class="text-primary font-bold tracking-widest uppercase text-xs mb-2 block">Specifications</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Engineered for Clarity</h2>
+                <p class="text-slate-500 max-w-2xl mx-auto text-lg">FT Product Farm brings you the pinnacle of
+                    projection technology. Laser precision, cinema-grade color accuracy, and smart connectivity.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+                <!-- Card 1 -->
+                <div
+                    class="bg-slate-50/50 p-6 rounded-2xl border border-slate-100/50 hover:bg-white hover:shadow-lg hover:border-blue-100 transition-all duration-300 group-hover:hover:scale-[1.02]">
+                    <div
+                        class="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center mb-4 text-primary border border-slate-100">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">True 4K UHD</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Experience 8.3 million distinct pixels for 4x the
+                        resolution of Full HD. Every detail comes to life.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div
+                    class="bg-slate-50/50 p-6 rounded-2xl border border-slate-100/50 hover:bg-white hover:shadow-lg hover:border-indigo-100 transition-all duration-300 group-hover:hover:scale-[1.02]">
+                    <div
+                        class="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center mb-4 text-indigo-600 border border-slate-100">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Laser Light Source</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">20,000+ hours of lamp life with consistent
+                        brightness and superior color volume powered by ALPD technology.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div
+                    class="bg-slate-50/50 p-6 rounded-2xl border border-slate-100/50 hover:bg-white hover:shadow-lg hover:border-teal-100 transition-all duration-300 group-hover:hover:scale-[1.02]">
+                    <div
+                        class="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center mb-4 text-teal-500 border border-slate-100">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z">
+                            </path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Smart Integration</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Built-in Android TV, Google Cast, and seamless
+                        connectivity with your entire smart home ecosystem.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deal Section -->
+    <section id="offer-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="bg-slate-900 rounded-3xl overflow-hidden shadow-2xl relative">
+            <!-- Background Effects -->
+            <div class="absolute top-0 right-0 w-96 h-96 bg-primary/20 rounded-full blur-[80px]"></div>
+            <div class="absolute bottom-0 left-0 w-96 h-96 bg-indigo-500/20 rounded-full blur-[80px]"></div>
+
+            <div class="relative z-10 p-8 md:p-16 flex flex-col md:flex-row items-center justify-between">
+                <div class="text-center md:text-left mb-8 md:mb-0">
+                    <span class="text-primary font-bold tracking-widest uppercase text-sm">Limited Time Deal</span>
+                    <h2 class="text-3xl md:text-5xl font-bold text-white mt-2 mb-4">Upgrade Your View</h2>
+                    <p class="text-slate-300 text-lg">Get <span class="text-white font-bold">25% OFF</span> on all Laser
+                        Projectors this week.</p>
+                </div>
+
+                <div class="flex flex-col items-center space-y-4">
+                    <div class="text-slate-400 text-sm uppercase tracking-wide">Use Coupon Code</div>
+                    <div
+                        class="flex items-center space-x-0 bg-white/10 backdrop-blur-md rounded-xl p-2 border border-white/10">
+                        <div class="px-6 py-2 font-mono text-2xl font-bold text-white tracking-widest" id="coupon-code">
+                            FTTECH25
+                        </div>
+                        <button
+                            class="bg-primary text-white px-6 py-3 rounded-lg font-bold hover:bg-blue-600 transition"
+                            onclick="copyCouponCode()">
+                            COPY
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="copy-notification"
+            class="fixed bottom-24 right-4 bg-slate-900 text-white px-4 py-2 rounded-lg shadow-xl z-50 hidden text-sm font-medium border border-slate-700">
+            Code copied to clipboard!
+        </div>
+    </section>
+
+    <!-- Product Grid Section -->
+    <main id="product-grid" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+            <div>
+                <h2 class="text-3xl font-bold text-slate-900">Featured Projectors</h2>
+                <p class="text-slate-500 mt-2">Curated selection for every improved lifestyle.</p>
+            </div>
+            <a href="#" class="hidden md:block text-primary font-semibold hover:text-blue-700 transition">View All
+                Products →</a>
+        </div>
+
+        <div id="products-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 mb-16">
+            <!-- Products injected by script.js -->
+        </div>
+
+        <!-- Cart Summary -->
+        <div id="cart-summary" class="glass-cart-container p-8 max-w-4xl mx-auto">
+            <h3
+                class="text-2xl font-bold text-slate-900 mb-6 flex items-center space-x-3 border-b border-slate-100 pb-4">
+                <span>🛒</span>
+                <span>Order Summary</span>
+            </h3>
+
+            <div id="cart-items-list" class="space-y-4 mb-8">
+                <p class="text-slate-400 text-center py-8" id="empty-cart-message">Your cart is empty.</p>
+            </div>
+
+            <div id="price-breakdown" class="space-y-3">
+                <div class="flex justify-between items-center text-slate-600">
+                    <span>Subtotal</span>
+                    <!-- Currency symbol outside the span so it persists -->
+                    <span class="font-mono font-medium">৳ <span id="raw-total">0.00</span></span>
+                </div>
+                <!-- Logic in script.js to show discount -->
+                <div id="discount-display"
+                    class="hidden flex justify-between items-center text-primary font-medium coupon-slide active">
+                    <span>Discount (25%)</span>
+                    <span id="discount-amount" class="font-mono">- ৳ 0.00</span>
+                </div>
+                <div
+                    class="flex justify-between items-center font-bold text-slate-900 text-2xl border-t border-slate-100 pt-6 mt-4">
+                    <span>Total</span>
+                    <span class="text-primary font-mono">৳ <span id="cart-total">0.00</span></span>
+                </div>
+            </div>
+
+            <button id="checkout-btn"
+                class="w-full mt-8 glossy-btn text-white py-4 font-bold text-lg rounded-xl transition disabled:bg-slate-300 disabled:cursor-not-allowed disabled:shadow-none"
+                disabled>
+                Secure Checkout
+            </button>
+        </div>
+    </main>
+
+    <!-- Premium Footer -->
+    <footer id="contact-footer" class="bg-slate-900 text-slate-400 py-16 footer-gradient-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 mb-12">
+                <!-- Brand & Newsletter (Cols 1-5) -->
+                <div class="col-span-1 md:col-span-5 space-y-8">
+                    <div class="flex items-center space-x-3">
+                        <img src="assets/360PARTNERS LOGO.png"
+                            class="w-10 h-10 object-contain brightness-0 invert opacity-90">
+                        <span class="text-2xl font-bold text-white tracking-tight">FT Product Farm</span>
+                    </div>
+                    <p class="text-slate-400 leading-relaxed max-w-sm">
+                        Redefining visual experiences with state-of-the-art projection technology. Cultivating
+                        perfection for homes and businesses.
+                    </p>
+
+                    <div class="space-y-4">
+                        <h5 class="text-white text-sm font-bold uppercase tracking-wider">Stay in the Loop</h5>
+                        <div class="relative max-w-sm group">
+                            <input type="email" placeholder="Enter your email"
+                                class="w-full bg-slate-800/50 border border-slate-700 text-white rounded-full px-6 py-3.5 focus:outline-none newsletter-input transition-all placeholder-slate-500">
+                            <button
+                                class="absolute right-1.5 top-1.5 bg-primary text-white p-2 rounded-full hover:bg-blue-600 transition-colors shadow-lg">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Links (Cols 6-12) -->
+                <div class="col-span-1 md:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-8 md:pl-8">
+                    <!-- Shop Accordion -->
+                    <details class="group border-b border-slate-800 pb-4 md:border-none md:pb-0">
+                        <summary
+                            class="flex justify-between items-center cursor-pointer md:cursor-default mb-4 md:mb-6">
+                            <h4 class="text-white font-bold text-sm uppercase tracking-wider">Shop</h4>
+                            <svg class="w-5 h-5 text-slate-500 accordion-chevron" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </summary>
+                        <ul class="space-y-4 text-sm font-medium pl-2 md:pl-0">
+                            <li><a href="#" class="hover:text-primary transition-colors flex items-center group"><span
+                                        class="w-1.5 h-1.5 bg-primary rounded-full mr-2 opacity-0 group-hover:opacity-100 transition-opacity"></span>New
+                                    Arrivals</a></li>
+                            <li><a href="#" class="hover:text-primary transition-colors flex items-center group"><span
+                                        class="w-1.5 h-1.5 bg-primary rounded-full mr-2 opacity-0 group-hover:opacity-100 transition-opacity"></span>Best
+                                    Sellers</a></li>
+                            <li><a href="#" class="hover:text-primary transition-colors flex items-center group"><span
+                                        class="w-1.5 h-1.5 bg-primary rounded-full mr-2 opacity-0 group-hover:opacity-100 transition-opacity"></span>Accessories</a>
+                            </li>
+                            <li><a href="#" class="hover:text-primary transition-colors flex items-center group"><span
+                                        class="w-1.5 h-1.5 bg-primary rounded-full mr-2 opacity-0 group-hover:opacity-100 transition-opacity"></span>Gift
+                                    Cards</a></li>
+                        </ul>
+                    </details>
+
+                    <!-- Support Accordion -->
+                    <details class="group border-b border-slate-800 pb-4 md:border-none md:pb-0">
+                        <summary
+                            class="flex justify-between items-center cursor-pointer md:cursor-default mb-4 md:mb-6">
+                            <h4 class="text-white font-bold text-sm uppercase tracking-wider">Support</h4>
+                            <svg class="w-5 h-5 text-slate-500 accordion-chevron" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </summary>
+                        <ul class="space-y-4 text-sm font-medium pl-2 md:pl-0">
+                            <li><a href="#" class="hover:text-primary transition-colors flex items-center group"><span
+                                        class="w-1.5 h-1.5 bg-primary rounded-full mr-2 opacity-0 group-hover:opacity-100 transition-opacity"></span>Order
+                                    Status</a></li>
+                            <li><a href="#" class="hover:text-primary transition-colors flex items-center group"><span
+                                        class="w-1.5 h-1.5 bg-primary rounded-full mr-2 opacity-0 group-hover:opacity-100 transition-opacity"></span>Warranty
+                                    Policy</a></li>
+                            <li><a href="#" class="hover:text-primary transition-colors flex items-center group"><span
+                                        class="w-1.5 h-1.5 bg-primary rounded-full mr-2 opacity-0 group-hover:opacity-100 transition-opacity"></span>Return
+                                    Center</a></li>
+                            <li><a href="#" class="hover:text-primary transition-colors flex items-center group"><span
+                                        class="w-1.5 h-1.5 bg-primary rounded-full mr-2 opacity-0 group-hover:opacity-100 transition-opacity"></span>Contact
+                                    Us</a></li>
+                        </ul>
+                    </details>
+
+                    <!-- App Accordion -->
+                    <details class="group border-b border-slate-800 pb-4 md:border-none md:pb-0">
+                        <summary
+                            class="flex justify-between items-center cursor-pointer md:cursor-default mb-4 md:mb-6">
+                            <h4 class="text-white font-bold text-sm uppercase tracking-wider">Get the App</h4>
+                            <svg class="w-5 h-5 text-slate-500 accordion-chevron" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </summary>
+                        <div class="space-y-3 pl-2 md:pl-0">
+                            <button
+                                class="w-full flex items-center space-x-3 text-left px-4 py-3 rounded-xl glossy-app-btn group">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.74 1.18 0 2.21-.93 3.69-.93.95 0 1.95.43 2.5 1.05-2.2 1.34-1.83 5.3 1.1 6.51-.19.64-.46 1.36-.81 1.93-.66 1.09-1.39 2.15-2.56 3.67zM12.9 5.25c-.24-1.38.56-2.82 1.83-3.41.34 1.56-.81 3.12-1.83 3.41z" />
+                                </svg>
+                                <div>
+                                    <div class="text-[10px] uppercase font-bold text-slate-400">Download on the</div>
+                                    <div
+                                        class="text-sm font-bold text-white group-hover:text-blue-200 transition-colors">
+                                        App Store</div>
+                                </div>
+                            </button>
+                            <button
+                                class="w-full flex items-center space-x-3 text-left px-4 py-3 rounded-xl glossy-app-btn group">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a.996.996 0 0 1 .609-.92zm10.183 10.183L5.807 2.22l9.333 5.334 3.425 2.126-4.773 4.317zM15.176 13.38l4.773 4.317-3.425 2.126-9.333 5.334 7.985-9.777zm5.952-1.889l-2.08-1.29-2.08 1.89 2.08 1.89 2.08-1.29a.998.998 0 0 0 0-1.2zm-16.71 11.231V1.278l-.808.81v19.824l.808.809z" />
+                                </svg>
+                                <div>
+                                    <div class="text-[10px] uppercase font-bold text-slate-400">Get it on</div>
+                                    <div
+                                        class="text-sm font-bold text-white group-hover:text-blue-200 transition-colors">
+                                        Google Play</div>
+                                </div>
+                            </button>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div
+                class="border-t border-slate-800/80 pt-8 mt-8 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 text-sm">
+                <div class="flex items-center space-x-6 text-slate-500">
+                    <span class="hover:text-white cursor-pointer transition">© 2026 FT Product Farm</span>
+                    <a href="#" class="hover:text-white transition">Privacy</a>
+                    <a href="#" class="hover:text-white transition">Terms</a>
+                    <a href="#" class="hover:text-white transition">Sitemap</a>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <!-- Payment Icons (Grayscale to Color) -->
+                    <img src="https://cdn-icons-png.flaticon.com/512/196/196578.png" class="h-6 w-auto grayscale-hover"
+                        title="Visa">
+                    <img src="https://cdn-icons-png.flaticon.com/512/196/196566.png" class="h-6 w-auto grayscale-hover"
+                        title="Mastercard">
+                    <img src="https://cdn-icons-png.flaticon.com/512/196/196539.png" class="h-6 w-auto grayscale-hover"
+                        title="Amex">
+                    <img src="https://cdn-icons-png.flaticon.com/512/5968/5968299.png"
+                        class="h-6 w-auto grayscale-hover" title="Bkash">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu-overlay"
+        class="fixed inset-0 bg-slate-900/50 z-40 hidden opacity-0 transition-opacity duration-300 backdrop-blur-sm lg:hidden"
+        onclick="toggleMenu()"></div>
+
+    <!-- Mobile Menu Panel (Right Side Slide-In) -->
+    <aside id="mobile-menu-panel"
+        class="fixed top-0 right-0 z-50 w-72 h-full bg-white shadow-2xl transform translate-x-full transition-transform duration-300 lg:hidden flex flex-col p-6 overflow-y-auto">
+        <div class="flex items-center justify-between mb-8">
+            <div class="flex items-center space-x-3">
+                <img src="assets/logo.png" class="w-8 h-8">
+                <span class="text-xl font-bold text-slate-900">FT Product Farm</span>
+            </div>
+            <button onclick="toggleMenu()" class="text-slate-500 hover:text-red-500 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                    </path>
+                </svg>
+            </button>
+        </div>
+
+        <nav class="flex flex-col space-y-6 text-slate-600 font-medium text-lg">
+            <a href="#hero-section" onclick="toggleMenu()"
+                class="hover:text-primary transition flex items-center justify-between group">
+                Home <span class="text-primary opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+            </a>
+            <a href="#product-grid" onclick="toggleMenu()"
+                class="hover:text-primary transition flex items-center justify-between group">
+                Products <span class="text-primary opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+            </a>
+            <a href="#offer-section" onclick="toggleMenu()"
+                class="hover:text-primary transition flex items-center justify-between group">
+                Deals <span class="text-primary opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+            </a>
+            <a href="#about-section" onclick="toggleMenu()"
+                class="hover:text-primary transition flex items-center justify-between group">
+                Technology <span class="text-primary opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+            </a>
+        </nav>
+
+        <div class="mt-auto pt-8 border-t border-slate-100">
+            <button
+                class="w-full bg-slate-900 text-white py-3 rounded-xl font-bold shadow-lg hover:bg-slate-800 transition mb-4">
+                Sign In / Register
+            </button>
+            <div class="text-center text-xs text-slate-400">
+                &copy; 2026 FT Product Farm
+            </div>
+        </div>
+    </aside>
+
+    <!-- Coupon Code Modal -->
+    <div id="coupon-modal" class="modal-overlay hidden" onclick="closeCouponModal()">
+        <div class="modal-content w-full max-w-sm text-center" onclick="event.stopPropagation()">
+            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z">
+                    </path>
+                </svg>
+            </div>
+            <h4 class="text-2xl font-bold text-slate-900 mb-2">Unlock Tech Deal</h4>
+            <p class="text-slate-500 mb-6">Enjoy 25% OFF your premium projector order.</p>
+
+            <div class="bg-slate-50 px-6 py-4 border border-dashed border-primary/40 rounded-xl font-mono text-3xl font-bold tracking-widest text-primary mb-4 cursor-pointer hover:bg-white transition"
+                id="modal-coupon-code" onclick="copyModalCouponCode()">
+                FTTECH25
+            </div>
+
+            <button class="w-full bg-primary text-white py-3 rounded-xl font-bold hover:bg-blue-600 transition"
+                onclick="copyModalCouponCode()">
+                Copy & Shop
+            </button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-content bg-white rounded-2xl md:w-[500px]">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-4 mb-4">
+                <h4 class="text-xl font-bold text-slate-900">Secure Checkout</h4>
+                <button onclick="closeCheckoutModal()" class="text-slate-400 hover:text-slate-600">&times;</button>
+            </div>
+
+            <form id="checkout-form" onsubmit="handleOrderSubmission(event)">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Full Name</label>
+                        <input type="text" id="customer-name" required placeholder="John Doe"
+                            class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary bg-slate-50 focus:bg-white transition">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Phone Number</label>
+                        <input type="tel" id="customer-number" required placeholder="017..." minlength="11"
+                            maxlength="11" pattern="[0-9]{11}"
+                            class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary bg-slate-50 focus:bg-white transition">
+                        <div id="number-error" class="text-red-500 text-xs mt-1 hidden">Please enter a valid 11-digit
+                            number.</div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Delivery Address</label>
+                        <textarea id="customer-address" rows="3" required placeholder="House, Road, Area, City"
+                            class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary bg-slate-50 focus:bg-white transition"></textarea>
+                    </div>
+
+                    <!-- Coupon Input -->
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-2">Promo Code</label>
+                        <div class="flex space-x-2">
+                            <input type="text" id="coupon-input" placeholder="FTTECH25"
+                                class="flex-grow px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary uppercase font-mono text-sm">
+                            <button type="button" onclick="applyCoupon()" id="apply-coupon-btn"
+                                class="px-4 py-2 bg-slate-800 text-white text-sm font-bold rounded-lg hover:bg-slate-900 transition">
+                                Apply
+                            </button>
+                        </div>
+                        <div id="coupon-message" class="text-xs mt-2 font-medium h-4"></div>
+                    </div>
+                </div>
+
+                <div class="mt-6 border-t border-slate-100 pt-4">
+                    <div class="flex justify-between items-center text-slate-600 mb-2">
+                        <span>Total:</span>
+                        <span id="modal-raw-total" class="font-mono">৳ 0.00</span>
+                    </div>
+                    <div id="modal-discount-display"
+                        class="hidden flex justify-between items-center text-primary font-medium mb-4">
+                        <span>Discount:</span>
+                        <span id="modal-discount-amount" class="font-mono">- ৳ 0.00</span>
+                    </div>
+
+                    <div class="flex justify-between items-center font-bold text-slate-900 text-xl mb-6">
+                        <span>Payable:</span>
+                        <span class="text-primary font-mono">৳ <span id="modal-cart-total">0.00</span></span>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full bg-primary text-white py-4 font-bold rounded-xl shadow-lg hover:bg-blue-600 transition transform hover:-translate-y-0.5">
+                        Confirm Order
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+    <script>
+        // Additional Logic for Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('header');
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-sm');
+                nav.style.background = 'rgba(255, 255, 255, 0.95)';
+            } else {
+                nav.classList.remove('shadow-sm');
+                nav.style.background = 'rgba(255, 255, 255, 0.8)';
+            }
+        });
+    </script>
+</body>
+
+</html>
